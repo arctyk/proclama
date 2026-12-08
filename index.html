@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Proclama — Liturgia Diária</title>
+  <meta name="description" content="Proclama: a liturgia diária da Missa e uma reflexão para cada dia.">
+  <meta name="theme-color" content="#f7f3ec">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" href="icons/favicon.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Proclama">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="topo-inner">
+      <div class="topo-esquerda">
+        <button class="btn-icone btn-menu" id="btn-menu" aria-label="Abrir menu" aria-controls="lateral" aria-expanded="false">☰</button>
+        <a class="marca" href="./" aria-label="Proclama — início">
+          <span class="marca-cruz" aria-hidden="true">✠</span>
+          <span class="marca-nome">Proclama</span>
+        </a>
+      </div>
+      <div class="ferramentas">
+        <button class="btn-icone" id="fonte-menor" title="Diminuir letra" aria-label="Diminuir letra">A−</button>
+        <button class="btn-icone" id="fonte-maior" title="Aumentar letra" aria-label="Aumentar letra">A+</button>
+        <button class="btn-icone" id="tema" title="Alternar tema claro/escuro" aria-label="Alternar tema">◐</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- ================= MENU LATERAL ================= -->
+    <aside class="lateral" id="lateral" aria-label="Calendário litúrgico">
+      <div class="lateral-topo">
+        <span class="marca-nome">Proclama</span>
+        <button class="btn-icone" id="btn-fechar-menu" aria-label="Fechar menu">✕</button>
+      </div>
+
+      <nav class="bloco nav-lateral" aria-label="Seções">
+        <a href="#/">Liturgia do dia</a>
+        <a href="#/missa" class="nav-destaque">Modo Missa</a>
+        <p class="nav-grupo">Rezar</p>
+        <a href="#/terco">Santo Terço</a>
+        <a href="#/misericordia">Terço da Misericórdia</a>
+        <a href="#/novenas">Novenas</a>
+        <a href="#/via-sacra">Via-Sacra</a>
+        <a href="#/oracoes">Orações</a>
+        <a href="#/intencoes">Minhas intenções</a>
+        <a href="#/exame">Exame de consciência</a>
+        <p class="nav-grupo">Acompanhar a Missa</p>
+        <a href="#/ordinario">Ordinário da Missa</a>
+        <a href="#/gestos">Gestos da Missa</a>
+        <a href="#/leitor">Para quem proclama</a>
+        <a href="#/preceitos">Dias de preceito</a>
+        <a href="#/jejum">Jejum e abstinência</a>
+        <p class="nav-grupo">Aprender</p>
+        <a href="#/plano">A Bíblia em um ano</a>
+        <a href="#/sacramentos">Os sete sacramentos</a>
+        <a href="#/igreja">Objetos da igreja</a>
+        <a href="#/glossario">Glossário</a>
+        <p class="nav-grupo">Igreja hoje</p>
+        <a href="#/campanha">Campanha e intenção do Papa</a>
+        <p class="nav-grupo">Meu espaço</p>
+        <a href="#/missas">Minhas missas</a>
+        <a href="#/anotacoes">Minhas anotações</a>
+        <a href="#/caminhada">Minha caminhada</a>
+        <a href="#/agenda">Exportar para a agenda</a>
+      </nav>
+
+      <section class="bloco atalhos">
+        <div id="lat-missa"></div>
+        <div id="lat-terco"></div>
+      </section>
+
+      <section class="bloco">
+        <h2 class="bloco-titulo">Tempo litúrgico</h2>
+        <div id="lat-tempo"></div>
+      </section>
+
+      <section class="bloco">
+        <h2 class="bloco-titulo">Calendário</h2>
+        <div class="cal-cabecalho">
+          <button class="btn-mini" id="lat-mes-ant" aria-label="Mês anterior">‹</button>
+          <span id="lat-mes-nome" class="cal-mes"></span>
+          <button class="btn-mini" id="lat-mes-seg" aria-label="Próximo mês">›</button>
+        </div>
+        <div class="cal-grade" id="lat-cal-grade"></div>
+        <p class="cal-legenda">
+          <span><i class="marca-sol"></i> Solenidade</span>
+          <span><i class="marca-festa"></i> Festa</span>
+          <span>Cor = cor litúrgica</span>
+        </p>
+        <ul class="cal-lista" id="lat-cal-lista"></ul>
+      </section>
+
+      <section class="bloco">
+        <h2 class="bloco-titulo">Próximas celebrações</h2>
+        <ul class="lista-prox" id="lat-proximas"></ul>
+      </section>
+
+      <section class="bloco">
+        <h2 class="bloco-titulo" id="lat-ano-titulo">Ano litúrgico</h2>
+        <ol class="linha-tempo" id="lat-ano"></ol>
+      </section>
+
+      <section class="bloco">
+        <h2 class="bloco-titulo">Entenda o calendário</h2>
+
+        <details class="explica">
+          <summary>O que é o ano litúrgico?</summary>
+          <p>É o modo como a Igreja celebra, ao longo de um ano, todo o mistério de Cristo: da espera pela sua vinda até sua Paixão, Ressurreição e glória. Ele não segue o ano civil: começa no <strong>1º Domingo do Advento</strong> (fim de novembro ou início de dezembro) e termina na solenidade de <strong>Cristo Rei</strong>.</p>
+          <p>O centro de tudo é a <strong>Páscoa</strong>. Como ela é móvel (o domingo seguinte à primeira lua cheia depois do equinócio de março, entre 22 de março e 25 de abril), boa parte do calendário muda de data a cada ano.</p>
+        </details>
+
+        <details class="explica">
+          <summary>Os tempos litúrgicos</summary>
+          <ul>
+            <li><span class="ponto" data-cor="roxo"></span><strong>Advento</strong> — quatro semanas de preparação para o Natal.</li>
+            <li><span class="ponto" data-cor="branco"></span><strong>Natal</strong> — do Natal ao Batismo do Senhor.</li>
+            <li><span class="ponto" data-cor="verde"></span><strong>Tempo Comum</strong> — 33 ou 34 semanas, em duas partes, acompanhando a vida pública de Jesus.</li>
+            <li><span class="ponto" data-cor="roxo"></span><strong>Quaresma</strong> — da Quarta-feira de Cinzas até a Quinta-feira Santa.</li>
+            <li><span class="ponto" data-cor="vermelho"></span><strong>Tríduo Pascal</strong> — Quinta-feira Santa à noite até o Domingo da Páscoa.</li>
+            <li><span class="ponto" data-cor="branco"></span><strong>Tempo Pascal</strong> — 50 dias, da Páscoa a Pentecostes.</li>
+          </ul>
+        </details>
+
+        <details class="explica">
+          <summary>Por que “Ano A, B, C” e “Ano I, II”?</summary>
+          <p>As leituras dos <strong>domingos</strong> seguem um ciclo de três anos, para que a comunidade ouça grande parte da Bíblia:</p>
+          <ul>
+            <li><strong>Ano A</strong> — Evangelho de Mateus</li>
+            <li><strong>Ano B</strong> — Evangelho de Marcos (com João 6)</li>
+            <li><strong>Ano C</strong> — Evangelho de Lucas</li>
+          </ul>
+          <p>O Evangelho de João aparece sobretudo na Quaresma e no Tempo Pascal.</p>
+          <p>Nos <strong>dias de semana</strong>, a 1ª leitura do Tempo Comum segue um ciclo de dois anos: <strong>Ano I</strong> nos anos ímpares e <strong>Ano II</strong> nos anos pares.</p>
+        </details>
+
+        <details class="explica">
+          <summary>O significado das cores</summary>
+          <ul>
+            <li><span class="ponto" data-cor="branco"></span><strong>Branco</strong> (ou dourado) — alegria, pureza, glória: Natal, Páscoa, festas do Senhor, de Nossa Senhora e de santos não mártires.</li>
+            <li><span class="ponto" data-cor="verde"></span><strong>Verde</strong> — esperança e crescimento: Tempo Comum.</li>
+            <li><span class="ponto" data-cor="roxo"></span><strong>Roxo</strong> — penitência e espera: Advento, Quaresma, Missas pelos falecidos.</li>
+            <li><span class="ponto" data-cor="vermelho"></span><strong>Vermelho</strong> — o fogo do Espírito e o sangue dos mártires: Ramos, Sexta-feira Santa, Pentecostes, apóstolos e mártires.</li>
+            <li><span class="ponto" data-cor="rosa"></span><strong>Rosa</strong> — alegria na espera: 3º domingo do Advento (<em>Gaudete</em>) e 4º da Quaresma (<em>Laetare</em>).</li>
+          </ul>
+        </details>
+
+        <details class="explica">
+          <summary>Solenidade, festa e memória</summary>
+          <p>As celebrações têm graus de importância:</p>
+          <ul>
+            <li><strong>Solenidade</strong> — as mais importantes (Natal, Páscoa, Assunção…). Têm Glória, Creio e duas leituras antes do Evangelho.</li>
+            <li><strong>Festa</strong> — celebrações importantes, com Glória, mas geralmente sem Creio.</li>
+            <li><strong>Memória</strong> — lembrança de um santo dentro da Missa do dia; pode ser obrigatória ou facultativa.</li>
+          </ul>
+          <p class="nota">No Brasil, a Epifania, a Ascensão, São Pedro e São Paulo, a Assunção e Todos os Santos são celebrados no domingo.</p>
+        </details>
+
+        <p class="nota">As datas e cores deste calendário são calculadas automaticamente e indicam o tempo litúrgico; festas de santos podem alterar a cor de um dia.</p>
+      </section>
+    </aside>
+    <div class="veu" id="veu" aria-hidden="true"></div>
+
+    <!-- ================= CONTEÚDO ================= -->
+    <div class="principal">
+      <main class="conteudo">
+       <div id="vista-liturgia">
+        <nav class="navegacao-data" aria-label="Escolher dia">
+          <button class="btn-seta" id="dia-anterior" aria-label="Dia anterior">‹</button>
+          <div class="data-centro">
+            <label for="seletor-data" class="data-extenso" id="data-extenso">—</label>
+            <input type="date" id="seletor-data" class="seletor-data">
+            <button class="link-hoje" id="ir-hoje" hidden>Voltar para hoje</button>
+            <button class="link-domingo" id="ir-domingo" hidden></button>
+          </div>
+          <button class="btn-seta" id="dia-seguinte" aria-label="Dia seguinte">›</button>
+        </nav>
+
+        <section class="cabecalho-liturgia" id="cabecalho" aria-live="polite">
+          <p class="cor-liturgica" id="cor"><span class="ponto-cor"></span><span id="cor-nome"></span></p>
+          <h1 id="titulo-liturgia">Carregando a liturgia…</h1>
+          <div class="selos" id="selos"></div>
+          <div class="avisos-dia" id="avisos-dia"></div>
+        </section>
+
+        <div class="abas" role="tablist" id="abas"></div>
+
+        <article class="leitura" id="leitura" aria-live="polite">
+          <div class="carregando"><span></span><span></span><span></span></div>
+        </article>
+
+        <section class="reflexao" id="reflexao" hidden>
+          <p class="rotulo">Reflexão</p>
+          <h2 id="reflexao-titulo"></h2>
+          <div id="reflexao-texto" class="reflexao-texto"></div>
+          <p class="reflexao-autor" id="reflexao-autor"></p>
+        </section>
+
+        <section class="santo" id="santo"></section>
+
+        <details class="oracoes" id="oracoes" hidden>
+          <summary>Orações e antífonas da Missa</summary>
+          <div id="oracoes-conteudo"></div>
+        </details>
+
+        <section class="anotacao">
+          <label for="nota-texto" class="rotulo">Minhas anotações</label>
+          <textarea id="nota-texto" class="campo" rows="4"
+            placeholder="O que tocou seu coração hoje? Uma frase da homilia, uma inspiração, um propósito…"></textarea>
+          <p class="anotacao-rodape"><span id="nota-status"></span><a href="#/anotacoes">Ver todas ›</a></p>
+        </section>
+
+        <section class="caminhada-dia" id="caminhada-dia" aria-label="Minha caminhada neste dia"></section>
+       </div>
+
+       <div id="vista-pagina" class="pagina" hidden></div>
+      </main>
+
+      <footer class="rodape">
+        <p>Textos litúrgicos via <a href="https://github.com/Dancrf/liturgia-diaria" target="_blank" rel="noopener">API Liturgia Diária</a>.</p>
+        <p class="rodape-marca">Proclama · “Proclamai o Evangelho a toda criatura” (Mc 16,15)</p>
+      </footer>
+    </div>
+  </div>
+
+  <script src="js/calendario.js"></script>
+  <script src="js/santos.js"></script>
+  <script src="js/conteudo.js"></script>
+  <script src="js/conteudo2.js"></script>
+  <script src="js/biblia.js"></script>
+  <script src="js/avisos.js"></script>
+  <script src="js/lateral.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/paginas.js"></script>
+  <script src="js/paginas2.js"></script>
+  <script src="js/recursos.js"></script>
+</body>
+</html>
